@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Поздравление с 8 Марта!</title>
+    <meta name="description" content="Интерактивное поздравление с Международным женским днём 8 Марта" />
+
+    <!-- Google Fonts — Balsamiq Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== Главный экран ===== -->
+    <div id="screen-main" class="screen active">
+        <div class="screen-content">
+            <h1 class="title">🌷 С 8 марта!</h1>
+            <div class="btn-group">
+                <button id="btn-accept" class="btn btn-accept" onclick="showScreen('screen-prep')">
+                    Принять поздравление
+                </button>
+                <button id="btn-reject" class="btn btn-reject">
+                    Не принимать поздравление
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Экран отказа ===== -->
+    <div id="screen-reject" class="screen">
+        <div class="screen-content screen-content--wide">
+            <div class="sticker-grid">
+                <img src="assets/serious_face_1.png" alt="Серьёзное лицо" class="sticker" />
+                <img src="assets/serious_face_2.png" alt="Серьёзное лицо" class="sticker" />
+                <img src="assets/serious_photo_4.jpg" alt="Серьёзное фото" class="sticker" />
+                <img src="assets/serious_photo_5.jpg" alt="Серьёзное фото" class="sticker" />
+            </div>
+            <p class="subtitle subtitle--bold">
+                Лягушка, нельзя не принимать поздравление от полковника Симонова!
+            </p>
+            <button class="btn btn-accept" onclick="showScreen('screen-main')">
+                Вернуться
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Экран подготовки ===== -->
+    <div id="screen-prep" class="screen">
+        <div class="screen-content screen-content--wide">
+            <div class="photo-duo">
+                <img src="assets/cool_1.jpg" alt="Крутое фото 1" class="photo-duo__img" />
+                <img src="assets/cool_2.jpg" alt="Крутое фото 2" class="photo-duo__img" />
+            </div>
+            <p class="subtitle">
+                Данный молодой человек поздравит Анну, но ей нужно пройти тест.
+            </p>
+            <button class="btn btn-accept" onclick="showScreen('screen-test')">
+                Начать тест 📝
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Экран теста (викторина) ===== -->
+    <div id="screen-test" class="screen">
+        <div class="screen-content">
+            <h1 class="title">🎵 Викторина</h1>
+            <p class="subtitle">Какой из трёх треков мне нравится больше всего?</p>
+            <div class="quiz-answers">
+                <button class="btn btn-quiz" onclick="showScreen('screen-wrong')">
+                    🎤 Chuchuka — Big Baby Tape
+                </button>
+                <button class="btn btn-quiz btn-quiz--correct" onclick="showScreen('screen-correct')">
+                    🔥 NaNaNa — Toxis, OG Buda
+                </button>
+                <button class="btn btn-quiz" onclick="showScreen('screen-wrong')">
+                    🦢 Лебединое озеро — Чайковский
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Экран неправильного ответа ===== -->
+    <div id="screen-wrong" class="screen">
+        <div class="screen-content">
+            <img src="assets/anya_funny.jpg" alt="Смешная Аня" class="result-img" />
+            <h1 class="title">😄 Хаха, неправильно!</h1>
+            <button class="btn" onclick="showScreen('screen-test')">
+                Вернуться
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Экран правильного ответа ===== -->
+    <div id="screen-correct" class="screen">
+        <div class="screen-content">
+            <img src="assets/flowers.jpg" alt="Цветы" class="result-img" />
+            <p class="subtitle">Правильно! А вот и сам даритель.</p>
+            <button class="btn btn-accept" onclick="showScreen('screen-final')">
+                Получить финальный подарок 🎁
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== Финальный экран ===== -->
+    <div id="screen-final" class="screen">
+        <div class="screen-content screen-content--wide screen-content--final">
+
+            <h1 class="title">🎉 С 8 Марта, Аня!</h1>
+
+            <!-- Аудио -->
+            <audio id="final-audio" src="assets/song.mp3" preload="auto"></audio>
+            <button id="btn-play" class="btn btn-music">
+                🎵 Включить песню от полковника
+            </button>
+
+            <!-- Ползунок прогресса -->
+            <div class="audio-progress">
+                <input type="range" id="audio-seek" class="audio-seek" min="0" max="100" value="0" step="0.1" />
+                <div class="audio-time">
+                    <span id="audio-current">0:00</span>
+                    <span id="audio-duration">0:00</span>
+                </div>
+            </div>
+
+            <!-- Сертификат (fade-in при показе экрана) -->
+            <img id="cert-img" src="assets/kisses_cert.png" alt="Сертификат" class="cert-img" />
+
+            <!-- Галерея поцелуйчиков -->
+            <div class="kisses-gallery">
+                <img src="assets/kisses_1.jpg" alt="Поцелуйчик 1" class="kisses-img" />
+                <img src="assets/kisses_2.jpg" alt="Поцелуйчик 2" class="kisses-img" />
+                <img src="assets/kisses_3.jpg" alt="Поцелуйчик 3" class="kisses-img" />
+                <img src="assets/kisses_4.jpg" alt="Поцелуйчик 4" class="kisses-img" />
+                <img src="assets/kisses_5.jpg" alt="Поцелуйчик 5" class="kisses-img" />
+            </div>
+
+            <p class="love-signature">С любовью! 💕</p>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
